@@ -1,0 +1,14 @@
+#!name=G1 ACQ Plus v9.6.0 (jsdelivr mirror)
+#!desc=Google One iOS SKU rewrite. Pro 5TB $0.29 offer + Ultra TR pricing. All scripts served via jsdelivr for CN accessibility.
+#!system=ios
+
+[Rule]
+# 拦截 UDP 443，促使支持回退的 HTTP/3 请求改走 TCP
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+[Script]
+g1-acq = type=http-response,pattern=^https:\/\/one\.google\.com\/,requires-body=1,max-size=0,script-path=https://cdn.jsdelivr.net/gh/song921619730/g1mod@main/g1-acq.js
+g1-sku-report = type=http-request,pattern=^https:\/\/one\.google\.com\/g1-sku-report\/?(?:\?.*)?$,requires-body=1,max-size=0,script-path=https://cdn.jsdelivr.net/gh/song921619730/g1mod@main/g1-sku-report.js
+
+[MITM]
+hostname = %APPEND% one.google.com
